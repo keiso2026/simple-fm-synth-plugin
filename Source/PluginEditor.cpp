@@ -65,6 +65,10 @@ SimpleFMSynthAudioProcessorEditor::SimpleFMSynthAudioProcessorEditor (SimpleFMSy
     mReleaseAttachment = std::make_unique<SliderAttachment> (audioProcessor.apvts, "mRelease", mRelease.slider);
 
     // ---- Bottom knobs ----
+    bottomLabel.setText ("FM / Playing / Master", juce::dontSendNotification);
+    bottomLabel.setFont (juce::FontOptions (15.0f, juce::Font::bold));
+    addAndMakeVisible (bottomLabel);
+
     setupKnob (modLevelKnob, "Mod Level", " %");
     modLevelAttachment = std::make_unique<SliderAttachment> (audioProcessor.apvts, "modLevel", modLevelKnob.slider);
 
@@ -95,7 +99,7 @@ SimpleFMSynthAudioProcessorEditor::SimpleFMSynthAudioProcessorEditor (SimpleFMSy
     versionLabel.setColour (juce::Label::textColourId, juce::Colours::grey);
     addAndMakeVisible (versionLabel);
 
-    setSize (800, 620);
+    setSize (800, 724);
 }
 
 void SimpleFMSynthAudioProcessorEditor::setupVerticalSlider (SliderWithLabel& item, const juce::String& name)
@@ -145,7 +149,7 @@ void SimpleFMSynthAudioProcessorEditor::resized()
     auto area = getLocalBounds().reduced (16);
 
     titleLabel.setBounds (area.removeFromTop (28));
-    area.removeFromTop (8);
+    area.removeFromTop (6);
 
     // Top row: Preset | Voice Mode | Panic
     auto topRow = area.removeFromTop (26);
@@ -155,7 +159,7 @@ void SimpleFMSynthAudioProcessorEditor::resized()
     voiceModeCombo.label.setBounds (topRow.removeFromLeft (85));
     voiceModeCombo.box.setBounds (topRow.removeFromLeft (110));
     panicButton.setBounds (topRow.removeFromRight (190).withSizeKeepingCentre (190, 26));
-    area.removeFromTop (14);
+    area.removeFromTop (12);
 
     // Operator sections: header + ratio/detune row, then the ADSR sliders.
     auto layoutOperator = [&] (juce::Label& header, ComboWithLabel& ratio, SliderWithLabel& detune,
@@ -164,7 +168,7 @@ void SimpleFMSynthAudioProcessorEditor::resized()
         header.setBounds (area.removeFromTop (20));
         area.removeFromTop (4);
 
-        auto row = area.removeFromTop (84);
+        auto row = area.removeFromTop (78);
         auto ratioArea = row.removeFromLeft (300);
         ratio.label.setBounds (ratioArea.removeFromTop (20));
         ratio.label.setJustificationType (juce::Justification::centred);
@@ -172,9 +176,9 @@ void SimpleFMSynthAudioProcessorEditor::resized()
 
         auto detuneArea = row.removeFromLeft (110);
         detune.label.setBounds (detuneArea.removeFromTop (20));
-        detune.slider.setBounds (detuneArea.withSizeKeepingCentre (84, 64));
+        detune.slider.setBounds (detuneArea.withSizeKeepingCentre (84, 58));
 
-        auto adsr = area.removeFromTop (150);
+        auto adsr = area.removeFromTop (128);
         const int columnWidth = adsr.getWidth() / 4;
         for (auto* item : { &a, &d, &s, &r })
         {
@@ -182,22 +186,25 @@ void SimpleFMSynthAudioProcessorEditor::resized()
             item->label.setBounds (column.removeFromTop (20));
             item->slider.setBounds (column.withSizeKeepingCentre (64, column.getHeight()));
         }
-        area.removeFromTop (12);
+        area.removeFromTop (10);
     };
 
     layoutOperator (carrierLabel, carRatioCombo, carDetuneKnob, cAttack, cDecay, cSustain, cRelease);
     layoutOperator (modulatorLabel, modRatioCombo, modDetuneKnob, mAttack, mDecay, mSustain, mRelease);
 
-    // Bottom knob row (8 knobs).
-    auto knobRow = area.removeFromTop (110);
+    // Bottom section header + knob row (8 knobs, all labels visible).
+    bottomLabel.setBounds (area.removeFromTop (18));
+    area.removeFromTop (4);
+
+    auto knobRow = area.removeFromTop (96);
     const int knobWidth = knobRow.getWidth() / 8;
     for (auto* item : { &modLevelKnob, &feedbackKnob, &velFMKnob, &velSensKnob,
                         &portaTimeKnob, &portaVelKnob, &lfoRateKnob, &masterVolKnob })
     {
         auto column = knobRow.removeFromLeft (knobWidth);
-        item->label.setBounds (column.removeFromTop (20));
-        item->slider.setBounds (column.withSizeKeepingCentre (84, 88));
+        item->label.setBounds (column.removeFromTop (18));
+        item->slider.setBounds (column.withSizeKeepingCentre (80, 78));
     }
 
-    versionLabel.setBounds (getLocalBounds().reduced (8).removeFromBottom (18).removeFromRight (70));
+    versionLabel.setBounds (getLocalBounds().removeFromBottom (20).removeFromRight (84).reduced (4, 2));
 }

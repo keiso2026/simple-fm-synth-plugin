@@ -32,7 +32,7 @@ private:
 
     SimpleFMSynthAudioProcessor& audioProcessor;
 
-    juce::Label titleLabel, carrierLabel, modulatorLabel, versionLabel;
+    juce::Label titleLabel, carrierLabel, modulatorLabel, bottomLabel, versionLabel;
     ComboWithLabel presetCombo, voiceModeCombo, carRatioCombo, modRatioCombo;
 
     SliderWithLabel cAttack, cDecay, cSustain, cRelease;
