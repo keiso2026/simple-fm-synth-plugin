@@ -116,3 +116,11 @@ xattr -dr com.apple.quarantine ~/Library/Audio/Plug-Ins/Components/"Simple FM Sy
 - 仕様書 v0.1 の「おすすめ全部入り」をユーザーが承認して制作
 - 2オペレーターFM（各Ratio／Detune／ADSR）、Mod Level、Feedback、プリセット5種、Poly/Mono＋ポルタメント、Vel Vol／Vel FM／Porta Vel、ピッチベンド±2半音、モジュレーションホイール＝ビブラート、PANIC、マスターボリューム
 - UI内のタイトルはプラグイン名のみ（デベロッパー名なし）。画面右下にバージョン表示
+
+## ライセンス
+
+Copyright (C) 2026 keiso
+
+このプロジェクトはフリーソフトウェアです。GNU Affero General Public License v3.0（AGPL-3.0）の条件のもとで利用できます。全文は同梱の LICENSE ファイルをご覧ください。
+
+フレームワークには JUCE 8 を使用しており、JUCE の AGPLv3 オープンソースライセンスのもとで利用しています。
